@@ -1,4 +1,4 @@
-# Legal Docketing — Phase 1 Wedge: Free FRCP Deadline Calculator
+# Sure — Phase 1 Wedge: Free FRCP Deadline Calculator
 
 ## What we're building
 A free web tool: enter case type + jurisdiction + key dates → get all deadlines.

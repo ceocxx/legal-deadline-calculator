@@ -1,25 +1,25 @@
-# DocketIQ — Free Federal Court Deadline Calculator
+# Sure — Free Federal Court Deadline Calculator
 
 ## Product Name
-**DocketIQ** — chosen for:
+**Sure** — chosen for:
 - **Short** (3 syllables, 8 letters) — fits under an app icon
 - **Memorable** — "docket" signals legal, "IQ" signals intelligence/automation
 - **Brandable** — not descriptive (like "Legal Deadline Calculator"), can grow into a platform
 - **Sayable** — "Docket-I-Q" is easy to say on a call
 - **Ownable** — no major competitor uses this exact name in legal tech
-- **Scalable** — "DocketIQ" can expand to state courts, international courts, or any docketing domain
+- **Scalable** — "Sure" can expand to state courts, international courts, or any docketing domain
 
 **Name verification needed (user must do):**
 1. Check .com availability at namecheap.com or godaddy.com
-2. Search USPTO TESS database for "DocketIQ" in Class 42 (software/SaaS)
-3. Check social handles (@docketiq on X, Instagram, LinkedIn)
-4. Google search for existing "DocketIQ" usage
+2. Search USPTO TESS database for "Sure" in Class 42 (software/SaaS)
+3. Check social handles (@sure on X, Instagram, LinkedIn)
+4. Google search for existing "Sure" usage
 
 **If .com is taken:** Alternatives in order of preference:
-1. docketiq.io (acceptable for B2B SaaS)
-2. getdocketiq.com
-3. docketiq.app
-4. trydocketiq.com
+1. sure.io (acceptable for B2B SaaS)
+2. getsure.com
+3. sure.app
+4. trysure.com
 
 ## Hosting / Deployment
 
@@ -27,7 +27,7 @@
 - Free tier: 750 hours/month (enough for 1 web service)
 - Auto-deploys from GitHub on push
 - Free SSL certificate
-- Custom domain support (docketiq.com)
+- Custom domain support (sure.com)
 - SQLite works on free tier (ephemeral disk — data resets on redeploy, OK for MVP)
 - **Limitation:** Free tier sleeps after 15 min inactivity (cold start ~30s)
 

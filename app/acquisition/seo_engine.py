@@ -100,7 +100,7 @@ def generate_article_template(target: dict) -> str:
     <title>{target['title']}</title>
     <meta name="description" content="{target['keyword']} — free calculator and complete guide.">
     <meta name="keywords" content="{target['keyword']}, federal court deadlines, FRCP, legal deadline calculator">
-    <link rel="canonical" href="https://legaldocketing.com/content/{target['slug']}">
+    <link rel="canonical" href="https://sure.com/content/{target['slug']}">
     <link rel="stylesheet" href="/static/style.css">
     <script type="application/ld+json">
     {{
@@ -108,7 +108,7 @@ def generate_article_template(target: dict) -> str:
         "@type": "Article",
         "headline": "{target['title']}",
         "description": "{target['keyword']} — free calculator and complete guide.",
-        "author": {{"@type": "Organization", "name": "Legal Docketing"}},
+        "author": {{"@type": "Organization", "name": "Sure"}},
         "datePublished": "{datetime.now().strftime('%Y-%m-%d')}",
         "dateModified": "{datetime.now().strftime('%Y-%m-%d')}"
     }}
@@ -157,7 +157,7 @@ def generate_article_template(target: dict) -> str:
     </main>
     <footer>
         <div class="container">
-            <p>Legal Docketing — Free FRCP Deadline Calculator</p>
+            <p>Sure — Free FRCP Deadline Calculator</p>
         </div>
     </footer>
 </body>
@@ -175,8 +175,8 @@ def generate_all_content():
     # Generate sitemap
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for target in KEYWORD_TARGETS:
-        sitemap += f'  <url><loc>https://legaldocketing.com/content/{target["slug"]}</loc><priority>0.8</priority></url>\n'
-    sitemap += '  <url><loc>https://legaldocketing.com/</loc><priority>1.0</priority></url>\n'
+        sitemap += f'  <url><loc>https://sure.com/content/{target["slug"]}</loc><priority>0.8</priority></url>\n'
+    sitemap += '  <url><loc>https://sure.com/</loc><priority>1.0</priority></url>\n'
     sitemap += '</urlset>'
     (CONTENT_DIR / "sitemap.xml").write_text(sitemap)
     print(f"Generated sitemap with {len(KEYWORD_TARGETS) + 1} URLs")

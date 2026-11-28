@@ -1,1 +1,1 @@
-"""Legal Docketing application package."""
+"""Sure application package."""

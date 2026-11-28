@@ -54,7 +54,7 @@ def get_llm_answer(question: str) -> Optional[str]:
         response = client.chat.completions.create(
             model="llama-3.1-8b-instant",
             messages=[
-                {"role": "system", "content": """You are a legal information assistant for Legal Docketing,
+                {"role": "system", "content": """You are a legal information assistant for Sure,
 a free federal court deadline calculator. Answer questions about FRCP deadlines,
 federal court procedure, and how to use the calculator.
 

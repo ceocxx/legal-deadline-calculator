@@ -1,10 +1,10 @@
 """
-FastAPI application for Legal Docketing Phase 1.
+FastAPI application for Sure Phase 1.
 Free FRCP deadline calculator — the wedge product.
 """
 
 """
-FastAPI application for Legal Docketing Phase 1.
+FastAPI application for Sure Phase 1.
 Free FRCP deadline calculator — the wedge product.
 """
 
@@ -22,7 +22,7 @@ from app.acquisition.analytics import router as analytics_router
 from app.support.chatbot import answer_question
 
 app = FastAPI(
-    title="DocketIQ — Free Federal Court Deadline Calculator",
+    title="Sure — Free Federal Court Deadline Calculator",
     description="Federal court deadline calculator. Never miss a deadline.",
     version="0.1.0",
 )
@@ -207,9 +207,41 @@ async def chat(request: Request):
     return JSONResponse({"answer": answer})
 
 
-# Prospect management
-@app.post("/api/prospects")
-async def add_prospect_endpoint(request: Request):
+# User Authentication
+from app.auth.auth import create_user, authenticate_user, get_current_user, create_token, is_paid
+
+@app.post("/api/auth/register")
+async def register(request: Request):
+    body = await request.json()
+    email = body.get("email", "")
+    password = body.get("password", "")
+    name = body.get("name", "")
+    firm_name = body.get("firm_name", "")
+    if not email or not password:
+        raise HTTPException(status_code=400, detail="Email and password required")
+    if len(password) < 8:
+        raise HTTPException(status_code=400, detail="Password must be at least 8 characters")
+    user = create_user(email, password, name, firm_name)
+    token = create_token(user)
+    return JSONResponse({"token": token, "user": {"id": user["id"], "email": user["email"], "plan": user["plan"]}})
+
+@app.post("/api/auth/login")
+async def login(request: Request):
+    body = await request.json()
+    email = body.get("email", "")
+    password = body.get("password", "")
+    user = authenticate_user(email, password)
+    if not user:
+        raise HTTPException(status_code=401, detail="Invalid email or password")
+    token = create_token(user)
+    return JSONResponse({"token": token, "user": {"id": user["id"], "email": user["email"], "plan": user["plan"]}})
+
+@app.get("/api/auth/me")
+async def me(request: Request):
+    user = get_current_user(request.headers.get("authorization"))
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    return JSONResponse({"user": {"id": user["id"], "email": user["email"], "name": user["name"], "firm_name": user["firm_name"], "plan": user["plan"]}})
     body = await request.json()
     from app.acquisition.email_outreach import add_prospect
     result = add_prospect(
@@ -219,6 +251,19 @@ async def add_prospect_endpoint(request: Request):
         practice_area=body.get("practice_area", ""),
     )
     return JSONResponse({"added": result})
+
+# Email Alerts
+from app.alerts.email_alerts import check_upcoming_deadlines, send_weekly_digest
+
+@app.post("/api/alerts/check")
+async def check_alerts(request: Request):
+    count = check_upcoming_deadlines()
+    return JSONResponse({"alerts_sent": count})
+
+@app.post("/api/alerts/digest")
+async def send_digest(request: Request):
+    count = send_weekly_digest()
+    return JSONResponse({"digests_sent": count})
 
 def get_db():
     conn = sqlite3.connect(str(DB_PATH))
