@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocketIQ — Business Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+        .metric-card { background: white; border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .metric-card h3 { color: #718096; font-size: 0.9rem; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .metric-value { font-size: 2.5rem; font-weight: bold; color: #1a365d; }
+        .metric-sub { font-size: 0.85rem; color: #718096; margin-top: 0.25rem; }
+        .progress-bar { background: #e2e8f0; border-radius: 4px; height: 8px; margin-top: 0.5rem; }
+        .progress-fill { background: #276749; height: 100%; border-radius: 4px; }
+        .chart-container { background: white; border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin: 1.5rem 0; }
+        .trend-bar { display: inline-block; background: #1a365d; margin-right: 2px; border-radius: 2px 2px 0 0; vertical-align: bottom; }
+        .defendant-row { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #e2e8f0; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>📊 Business Dashboard</h1>
+            <p class="tagline">Legal Docketing — Real-time metrics</p>
+        </div>
+    </header>
+    <main class="container">
+        <div class="dashboard-grid">
+            <div class="metric-card">
+                <h3>Calculations Run</h3>
+                <div class="metric-value">{{ metrics.calculations.total }}</div>
+                <div class="metric-sub">Today: {{ metrics.calculations.today }} | Week: {{ metrics.calculations.week }} | Month: {{ metrics.calculations.month }}</div>
+            </div>
+            <div class="metric-card">
+                <h3>Email Captures</h3>
+                <div class="metric-value">{{ metrics.emails.total }}</div>
+                <div class="metric-sub">This week: {{ metrics.emails.week }}</div>
+            </div>
+            <div class="metric-card">
+                <h3>Conversion Rate</h3>
+                <div class="metric-value">{{ metrics.conversion_rate }}%</div>
+                <div class="metric-sub">Calculations → Email capture</div>
+            </div>
+            <div class="metric-card">
+                <h3>Prospects</h3>
+                <div class="metric-value">{{ metrics.prospects.total }}</div>
+                <div class="metric-sub">Contacted: {{ metrics.prospects.contacted }}</div>
+            </div>
+            <div class="metric-card">
+                <h3>MRR (Target)</h3>
+                <div class="metric-value">${{ metrics.revenue.mrr }}</div>
+                <div class="metric-sub">Target: ${{ metrics.revenue.target_mrr }}</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {{ metrics.revenue.progress_pct }}%"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h2>Daily Calculations (Last 30 Days)</h2>
+            {% if metrics.daily_trend %}
+            <div style="display: flex; align-items: flex-end; height: 120px; gap: 2px;">
+                {% for day in metrics.daily_trend %}
+                <div class="trend-bar" style="height: {{ (day.cnt / (metrics.calculations.month or 1) * 100) }}%; min-height: 2px; flex: 1;" title="{{ day.day }}: {{ day.cnt }}"></div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p>No data yet. Run some calculations!</p>
+            {% endif %}
+        </div>
+
+        <div class="chart-container">
+            <h2>Defendant Types</h2>
+            {% for dt in metrics.defendant_types %}
+            <div class="defendant-row">
+                <span>{{ dt.defendant_type }}</span>
+                <span><strong>{{ dt.cnt }}</strong></span>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div style="margin: 2rem 0; text-align: center;">
+            <a href="/" class="btn-secondary">← Back to Calculator</a>
+            <a href="/api/metrics" class="btn-secondary">JSON API</a>
+            <a href="/stats" class="btn-secondary">Public Stats</a>
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <p>Legal Docketing — Business Dashboard</p>
+        </div>
+    </footer>
+</body>
+</html>

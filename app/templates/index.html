@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocketIQ — Free Federal Court Deadline Calculator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>⚖️ DocketIQ</h1>
+            <p class="tagline">Free federal court deadline calculator. Never miss a deadline.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="calculator">
+            <form method="post" action="/calculate">
+                <div class="form-group">
+                    <label for="jurisdiction">Jurisdiction *</label>
+                    <select id="jurisdiction" name="jurisdiction" onchange="updateDefendantTypes()">
+                        <option value="us_federal">🇺🇸 United States (Federal Court)</option>
+                        <option value="canada_federal">🇨🇦 Canada (Federal Court)</option>
+                        <option value="singapore">🇸🇬 Singapore (Supreme Court)</option>
+                        <option value="california">🇺🇸 California (State Court)</option>
+                        <option value="new_york">🇺🇸 New York (State Court)</option>
+                        <option value="texas">🇺🇸 Texas (State Court)</option>
+                        <option value="florida">🇺🇸 Florida (State Court)</option>
+                        <option value="ontario">🇨🇦 Ontario (Superior Court)</option>
+                        <option value="british_columbia">🇨🇦 British Columbia (Supreme Court)</option>
+                    </select>
+                    <small>Select the court system for your case</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="service_date">Date Defendant Was Served *</label>
+                    <input type="date" id="service_date" name="service_date" required
+                           value="{{ today }}">
+                    <small>The date the defendant received the complaint/summons</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="defendant_type">Defendant Type</label>
+                    <select id="defendant_type" name="defendant_type">
+                        <option value="private">Private party (21 days to answer)</option>
+                        <option value="us_gov">US Government (60 days to answer)</option>
+                        <option value="officer">US Officer/Employee (60 days to answer)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="filing_date">Date Complaint Was Filed (optional)</label>
+                    <input type="date" id="filing_date" name="filing_date">
+                    <small>For service of process deadline (90 days from filing)</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="discovery_close_date">Discovery Close Date (optional)</label>
+                    <input type="date" id="discovery_close_date" name="discovery_close_date">
+                    <small>For summary judgment deadline (30 days after close)</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="trial_date">Trial Date (optional)</label>
+                    <input type="date" id="trial_date" name="trial_date">
+                    <small>For pretrial disclosure deadline (30 days before trial)</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="judgment_date">Judgment Date (optional)</label>
+                    <input type="date" id="judgment_date" name="judgment_date">
+                    <small>For post-trial motions and appeal deadlines</small>
+                </div>
+
+                <div class="form-group email-capture">
+                    <label for="email">Get deadline alerts (optional)</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="your@email.com">
+                    <small>We'll email you when deadlines approach. No spam.</small>
+                </div>
+
+                <button type="submit" class="btn-primary">Calculate Deadlines</button>
+            </form>
+        </section>
+
+        <section class="info">
+            <h2>Rules Implemented</h2>
+            <ul>
+                <li><strong>FRCP 4(m)</strong> — Service of process (90 days from filing)</li>
+                <li><strong>FRCP 12(a)</strong> — Answer deadline (21 or 60 days)</li>
+                <li><strong>FRCP 12(b)</strong> — Motion to dismiss (concurrent with answer)</li>
+                <li><strong>FRCP 15(a)(1)</strong> — Amend pleadings (21 days after responsive pleading)</li>
+                <li><strong>FRCP 56(b)</strong> — Summary judgment (30 days after discovery close)</li>
+                <li><strong>FRCP 26(a)(3)</strong> — Pretrial disclosures (30 days before trial)</li>
+                <li><strong>FRCP 50(b)</strong> — Renewed JMOL (28 days after judgment)</li>
+                <li><strong>FRCP 59(b)</strong> — Motion for new trial (28 days after judgment)</li>
+                <li><strong>FRAP 4(a)(1)(A)</strong> — Notice of appeal (30 days after judgment)</li>
+            </ul>
+            <p class="disclaimer">
+                <strong>Disclaimer:</strong> This tool is for informational purposes only.
+                Always verify deadlines with your court's local rules and scheduling orders.
+                This is not legal advice.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Built by Legal Docketing. Free FRCP deadline calculator.</p>
+            <p><a href="/stats">Stats</a> · <a href="/dashboard">Dashboard</a></p>
+        </div>
+    </footer>
+
+    <!-- AI Support Chatbot Widget -->
+    <div id="chat-widget" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;">
+        <button id="chat-toggle" onclick="toggleChat()" style="background: #1a365d; color: white; border: none; border-radius: 50%; width: 60px; height: 60px; font-size: 1.5rem; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">💬</button>
+        <div id="chat-box" style="display: none; position: absolute; bottom: 70px; right: 0; width: 350px; max-height: 450px; background: white; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); overflow: hidden;">
+            <div style="background: #1a365d; color: white; padding: 1rem; font-weight: bold;">Legal Docketing Assistant</div>
+            <div id="chat-messages" style="height: 300px; overflow-y: auto; padding: 1rem; font-size: 0.9rem;"></div>
+            <div style="padding: 0.75rem; border-top: 1px solid #e2e8f0; display: flex; gap: 0.5rem;">
+                <input id="chat-input" type="text" placeholder="Ask about deadlines..." style="flex: 1; padding: 0.5rem; border: 1px solid #e2e8f0; border-radius: 4px;">
+                <button onclick="sendChat()" style="background: #1a365d; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">Send</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        function toggleChat() {
+            const box = document.getElementById('chat-box');
+            box.style.display = box.style.display === 'none' ? 'block' : 'none';
+        }
+        async function sendChat() {
+            const input = document.getElementById('chat-input');
+            const msgs = document.getElementById('chat-messages');
+            const q = input.value.trim();
+            if (!q) return;
+            msgs.innerHTML += '<div style="margin: 0.5rem 0; text-align: right;"><strong>You:</strong> ' + q + '</div>';
+            input.value = '';
+            msgs.innerHTML += '<div style="margin: 0.5rem 0; color: #718096;">Thinking...</div>';
+            msgs.scrollTop = msgs.scrollHeight;
+            try {
+                const res = await fetch('/api/chat', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question: q})});
+                const data = await res.json();
+                // Remove "Thinking..." message
+                const lastDiv = msgs.lastElementChild;
+                if (lastDiv && lastDiv.textContent === 'Thinking...') lastDiv.remove();
+                msgs.innerHTML += '<div style="margin: 0.5rem 0;"><strong>Assistant:</strong> ' + data.answer.replace(/\n/g, '<br>') + '</div>';
+            } catch (e) {
+                msgs.innerHTML += '<div style="margin: 0.5rem 0; color: red;">Error. Try again.</div>';
+            }
+            msgs.scrollTop = msgs.scrollHeight;
+        }
+        document.getElementById('chat-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendChat();
+        });
+    </script>
+    <script>
+        function updateDefendantTypes() {
+            const jurisdiction = document.getElementById('jurisdiction').value;
+            const select = document.getElementById('defendant_type');
+            select.innerHTML = '';
+            
+            if (jurisdiction === 'us_federal') {
+                select.innerHTML = `
+                    <option value="private">Private party (21 days to answer)</option>
+                    <option value="us_gov">US Government (60 days to answer)</option>
+                    <option value="officer">US Officer/Employee (60 days to answer)</option>
+                `;
+            } else if (jurisdiction === 'canada_federal') {
+                select.innerHTML = `
+                    <option value="private">Private party (30 days to respond)</option>
+                    <option value="crown">Crown/Government of Canada (60 days)</option>
+                    <option value="ag">Attorney General (60 days)</option>
+                `;
+            } else if (jurisdiction === 'singapore') {
+                select.innerHTML = `
+                    <option value="private">Private party (14 days to defend)</option>
+                    <option value="government">Government of Singapore (28 days)</option>
+                `;
+            } else if (jurisdiction === 'california') {
+                select.innerHTML = `
+                    <option value="private">Private party (30 days to answer)</option>
+                `;
+            } else if (jurisdiction === 'new_york') {
+                select.innerHTML = `
+                    <option value="private">Private party (20 days to answer)</option>
+                `;
+            } else if (jurisdiction === 'texas') {
+                select.innerHTML = `
+                    <option value="private">Private party (Monday after 20 days)</option>
+                `;
+            } else if (jurisdiction === 'florida') {
+                select.innerHTML = `
+                    <option value="private">Private party (20 days to answer)</option>
+                `;
+            } else if (jurisdiction === 'ontario') {
+                select.innerHTML = `
+                    <option value="private">Private party (20 days to defend)</option>
+                `;
+            } else if (jurisdiction === 'british_columbia') {
+                select.innerHTML = `
+                    <option value="private">Private party (21 days to respond)</option>
+                `;
+            }
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', updateDefendantTypes);
+    </script>
+</body>
+</html>

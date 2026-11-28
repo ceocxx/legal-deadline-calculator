@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocketIQ — Your Federal Court Deadlines</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>⚖️ Your Federal Court Deadlines</h1>
+            <p class="tagline">Service date: {{ service_date }}</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="results">
+            <table class="deadline-table">
+                <thead>
+                    <tr>
+                        <th>Deadline</th>
+                        <th>Date</th>
+                        <th>Days Left</th>
+                        <th>Rule</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for d in deadlines %}
+                    <tr class="urgency-{{ d.urgency }} {% if d.is_critical %}critical-row{% endif %}">
+                        <td>
+                            <strong>{{ d.name }}</strong>
+                            {% if d.is_critical %}<span class="badge-critical">CRITICAL</span>{% endif %}
+                            <br><small>{{ d.description }}</small>
+                            {% if d.notes %}<br><small class="notes">{{ d.notes }}</small>{% endif %}
+                        </td>
+                        <td class="date-cell">{{ d.date.strftime('%B %d, %Y') }}</td>
+                        <td class="days-cell">
+                            {% if d.days_until < 0 %}
+                                <span class="overdue">{{ d.days_until|abs }} days overdue</span>
+                            {% elif d.days_until == 0 %}
+                                <span class="today">TODAY</span>
+                            {% else %}
+                                {{ d.days_until }} days
+                            {% endif %}
+                        </td>
+                        <td class="rule-cell">{{ d.rule }}</td>
+                        <td class="status-cell">
+                            {% if d.urgency == 'overdue' %}🔴 Overdue
+                            {% elif d.urgency == 'critical' %}🟠 Urgent
+                            {% elif d.urgency == 'warning' %}🟡 Soon
+                            {% else %}🟢 OK{% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            {% if email %}
+            <div class="email-confirm">
+                <p>✅ We'll send deadline alerts to <strong>{{ email }}</strong></p>
+            </div>
+            {% endif %}
+
+            <div class="actions">
+                <a href="/" class="btn-secondary">← Calculate Another Case</a>
+                <button onclick="window.print()" class="btn-secondary">🖨️ Print</button>
+            </div>
+
+            <div class="upgrade-cta">
+                <h3>Want automatic docketing + alerts?</h3>
+                <p>We're building automated deadline tracking, calendar sync, and
+                   email alerts. <strong>Join the waitlist.</strong></p>
+                <form method="post" action="/calculate" class="waitlist-form">
+                    <input type="hidden" name="service_date" value="{{ service_date.isoformat() }}">
+                    <input type="email" name="email" placeholder="your@email.com" required>
+                    <button type="submit" class="btn-primary">Join Waitlist</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="disclaimer-section">
+            <p class="disclaimer">
+                <strong>Disclaimer:</strong> This tool is for informational purposes only.
+                Always verify deadlines with your court's local rules and scheduling orders.
+                This is not legal advice.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Built by Legal Docketing. Free FRCP deadline calculator.</p>
+        </div>
+    </footer>
+</body>
+</html>

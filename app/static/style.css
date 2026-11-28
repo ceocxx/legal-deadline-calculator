@@ -1,0 +1,128 @@
+/* Legal Docketing — Clean, professional styling */
+:root {
+    --primary: #1a365d;
+    --primary-light: #2a4a7f;
+    --accent: #c53030;
+    --success: #276749;
+    --warning: #c05621;
+    --bg: #f7fafc;
+    --card-bg: #ffffff;
+    --text: #2d3748;
+    --text-light: #718096;
+    --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+header {
+    background: var(--primary);
+    color: white;
+    padding: 2rem 0;
+    text-align: center;
+}
+header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+.tagline { opacity: 0.9; font-size: 1.1rem; }
+
+main { padding: 2rem 0; }
+
+.calculator {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom: 2rem;
+}
+
+.form-group { margin-bottom: 1.5rem; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 0.5rem; }
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 1rem;
+}
+.form-group small { display: block; color: var(--text-light); margin-top: 0.25rem; font-size: 0.85rem; }
+
+.email-capture { background: #f0fff4; padding: 1rem; border-radius: 4px; border: 1px solid #c6f6d5; }
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.75rem 2rem;
+    font-size: 1.1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+}
+.btn-primary:hover { background: var(--primary-light); }
+.btn-secondary {
+    background: white;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    margin-right: 0.5rem;
+}
+
+.info { background: var(--card-bg); border-radius: 8px; padding: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.info h2 { margin-bottom: 1rem; color: var(--primary); }
+.info ul { list-style: none; }
+.info li { padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+.info li:last-child { border-bottom: none; }
+
+.disclaimer { font-size: 0.85rem; color: var(--text-light); margin-top: 1rem; padding: 1rem; background: #fffaf0; border-radius: 4px; border: 1px solid #feebc8; }
+
+.deadline-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+.deadline-table th, .deadline-table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+.deadline-table th { background: var(--primary); color: white; }
+.urgency-overdue { background: #fff5f5; }
+.urgency-critical { background: #fffaf0; }
+.urgency-warning { background: #fffff0; }
+.date-cell { white-space: nowrap; font-weight: 600; }
+.days-cell { text-align: center; }
+.overdue { color: var(--accent); font-weight: bold; }
+.today { color: var(--accent); font-weight: bold; animation: pulse 1s infinite; }
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.5; } }
+.rule-cell { font-family: monospace; font-size: 0.85rem; }
+.badge-critical { background: var(--accent); color: white; padding: 0.15rem 0.5rem; border-radius: 3px; font-size: 0.75rem; margin-left: 0.5rem; }
+.notes { color: var(--text-light); font-style: italic; }
+
+.email-confirm { background: #f0fff4; padding: 1rem; border-radius: 4px; margin: 1rem 0; border: 1px solid #c6f6d5; }
+
+.actions { margin: 1.5rem 0; }
+
+.upgrade-cta {
+    background: #ebf8ff;
+    border: 1px solid #bee3f8;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    text-align: center;
+}
+.upgrade-cta h3 { color: var(--primary); margin-bottom: 0.5rem; }
+.waitlist-form { display: flex; gap: 0.5rem; margin-top: 1rem; }
+.waitlist-form input { flex: 1; padding: 0.75rem; border: 1px solid var(--border); border-radius: 4px; }
+.waitlist-form button { padding: 0.75rem 1.5rem; }
+
+footer { text-align: center; padding: 2rem 0; color: var(--text-light); font-size: 0.85rem; }
+footer a { color: var(--primary); }
+
+@media (max-width: 600px) {
+    .deadline-table { font-size: 0.85rem; }
+    .deadline-table th, .deadline-table td { padding: 0.5rem; }
+    header h1 { font-size: 1.5rem; }
+}

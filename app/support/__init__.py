@@ -1,0 +1,1 @@
+"""Support module — AI customer support."""
