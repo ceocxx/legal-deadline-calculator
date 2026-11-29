@@ -1,4 +1,4 @@
-# Sure — Free FRCP Deadline Calculator
+# CaseGuard — Free FRCP Deadline Calculator
 # Phase 1: Wedge product
 
 fastapi==0.115.0

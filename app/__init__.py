@@ -1,1 +1,1 @@
-"""Sure application package."""
+"""CaseGuard application package."""

@@ -1,7 +1,7 @@
 """
 Business Analytics Dashboard — Agentic business intelligence.
 
-Real-time metrics for the Sure business:
+Real-time metrics for the CaseGuard business:
 - Traffic: page views, unique visitors, bounce rate
 - Acquisition: signups, email captures, conversion rate
 - Revenue: MRR, churn, LTV, CAC

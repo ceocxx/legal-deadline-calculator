@@ -44,7 +44,7 @@ calculates all federal court deadlines (answer, motion to dismiss, summary
 judgment, appeal, etc.) from your case details in seconds.
 
 It's completely free — no signup required:
-https://sure.com
+https://caseguard.com
 
 The reason I built it: I saw too many lawyers miss deadlines because they
 were calculating them manually or relying on calendar entries that didn't
@@ -54,7 +54,7 @@ Would this be useful for your practice? I'd love feedback from someone who
 actually uses it in practice.
 
 Best,
-Sure
+CaseGuard
 
 P.S. We're building automated docketing + alerts next. If you'd find that
 valuable, reply and I'll add you to the early access list.""",
@@ -72,12 +72,12 @@ for the 60-day extension when the defendant is the US government.
 
 If you handle any federal litigation, this might save you (or your
 paralegal) 10-15 minutes per case:
-https://sure.com
+https://caseguard.com
 
 Happy to answer any questions.
 
 Best,
-Sure""",
+CaseGuard""",
     },
     "followup_2": {
         "subject": "Last note: federal court deadline calculator",
@@ -86,7 +86,7 @@ Sure""",
 This is my last email — I don't want to be a nuisance.
 
 Quick summary: free federal court deadline calculator at
-https://sure.com
+https://caseguard.com
 
 Calculates: answer, motion to dismiss, summary judgment, pretrial
 disclosures, appeal, and 4 other deadlines. Accounts for weekends and
@@ -97,7 +97,7 @@ features would make it more valuable for your practice (we're building
 automated docketing next).
 
 Best,
-Sure""",
+CaseGuard""",
     },
 }
 
@@ -134,7 +134,7 @@ def add_prospect(email: str, name: str, firm_name: str = "", practice_area: str 
     return True
 
 
-def send_email(to: str, subject: str, body: str, from_name: str = "Sure") -> bool:
+def send_email(to: str, subject: str, body: str, from_name: str = "CaseGuard") -> bool:
     """Send an email via SMTP."""
     if not SMTP_USER or not SMTP_PASS:
         print(f"[DRY RUN] Would send to {to}: {subject}")

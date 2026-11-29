@@ -24,7 +24,7 @@ from typing import Optional
 # Reddit API credentials (free — register at reddit.com/prefs/apps)
 REDDIT_CLIENT_ID = os.getenv("REDDIT_CLIENT_ID", "")
 REDDIT_CLIENT_SECRET = os.getenv("REDDIT_CLIENT_SECRET", "")
-REDDIT_USER_AGENT = "Sure/1.0 (by /u/sure)"
+REDDIT_USER_AGENT = "CaseGuard/1.0 (by /u/caseguard)"
 
 # Keywords that indicate deadline-related questions
 TRIGGER_KEYWORDS = [
@@ -134,7 +134,7 @@ def generate_response_draft(post_title: str, post_body: str) -> Optional[dict]:
 
     return {
         "category": category,
-        "draft": template.replace("[link]", "https://sure.com"),
+        "draft": template.replace("[link]", "https://caseguard.com"),
         "post_title": post_title,
         "subreddit": None,  # filled in by caller
     }

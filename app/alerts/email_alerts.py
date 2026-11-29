@@ -40,7 +40,7 @@ def send_email(to: str, subject: str, body: str) -> bool:
         print(f"[DRY RUN] Would send to {to}: {subject}")
         return True
     msg = MIMEMultipart()
-    msg["From"] = f"Sure Alerts <{SMTP_USER}>"
+    msg["From"] = f"CaseGuard Alerts <{SMTP_USER}>"
     msg["To"] = to
     msg["Subject"] = subject
     msg.attach(MIMEText(body, "html"))
@@ -94,7 +94,7 @@ def check_upcoming_deadlines():
                         <p style="color: #c53030; font-weight: bold;">This deadline is {urgency.lower()}.</p>
                         <hr>
                         <p style="font-size: 0.85rem; color: #718096;">
-                            This is an automated alert from Sure. Always verify deadlines with your court's local rules.
+                            This is an automated alert from CaseGuard. Always verify deadlines with your court's local rules.
                         </p>
                     </div>
                 </body>
@@ -119,7 +119,7 @@ def check_upcoming_deadlines():
                         <p style="color: #c53030; font-weight: bold;">This deadline has passed. Take immediate action.</p>
                         <hr>
                         <p style="font-size: 0.85rem; color: #718096;">
-                            This is an automated alert from Sure. Always verify deadlines with your court's local rules.
+                            This is an automated alert from CaseGuard. Always verify deadlines with your court's local rules.
                         </p>
                     </div>
                 </body>
@@ -184,7 +184,7 @@ def send_weekly_digest():
                 </table>
                 <hr>
                 <p style="font-size: 0.85rem; color: #718096;">
-                    This is an automated digest from Sure. Always verify deadlines with your court's local rules.
+                    This is an automated digest from CaseGuard. Always verify deadlines with your court's local rules.
                 </p>
             </div>
         </body>

@@ -1,25 +1,25 @@
-# Sure — Free Federal Court Deadline Calculator
+# CaseGuard — Free Federal Court Deadline Calculator
 
 ## Product Name
-**Sure** — chosen for:
+**CaseGuard** — chosen for:
 - **Short** (3 syllables, 8 letters) — fits under an app icon
 - **Memorable** — "docket" signals legal, "IQ" signals intelligence/automation
 - **Brandable** — not descriptive (like "Legal Deadline Calculator"), can grow into a platform
 - **Sayable** — "Docket-I-Q" is easy to say on a call
 - **Ownable** — no major competitor uses this exact name in legal tech
-- **Scalable** — "Sure" can expand to state courts, international courts, or any docketing domain
+- **Scalable** — "CaseGuard" can expand to state courts, international courts, or any docketing domain
 
 **Name verification needed (user must do):**
 1. Check .com availability at namecheap.com or godaddy.com
-2. Search USPTO TESS database for "Sure" in Class 42 (software/SaaS)
-3. Check social handles (@sure on X, Instagram, LinkedIn)
-4. Google search for existing "Sure" usage
+2. Search USPTO TESS database for "CaseGuard" in Class 42 (software/SaaS)
+3. Check social handles (@caseguard on X, Instagram, LinkedIn)
+4. Google search for existing "CaseGuard" usage
 
 **If .com is taken:** Alternatives in order of preference:
-1. sure.io (acceptable for B2B SaaS)
-2. getsure.com
-3. sure.app
-4. trysure.com
+1. caseguard.io (acceptable for B2B SaaS)
+2. getcaseguard.com
+3. caseguard.app
+4. trycaseguard.com
 
 ## Hosting / Deployment
 
@@ -27,7 +27,7 @@
 - Free tier: 750 hours/month (enough for 1 web service)
 - Auto-deploys from GitHub on push
 - Free SSL certificate
-- Custom domain support (sure.com)
+- Custom domain support (caseguard.com)
 - SQLite works on free tier (ephemeral disk — data resets on redeploy, OK for MVP)
 - **Limitation:** Free tier sleeps after 15 min inactivity (cold start ~30s)
 

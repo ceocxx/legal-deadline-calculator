@@ -1,5 +1,5 @@
 """
-User Authentication — JWT-based auth for Sure.
+User Authentication — JWT-based auth for CaseGuard.
 
 Simple email/password auth with JWT tokens.
 Stores users in SQLite (zero cost).

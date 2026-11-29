@@ -1,10 +1,10 @@
 """
-FastAPI application for Sure Phase 1.
+FastAPI application for CaseGuard Phase 1.
 Free FRCP deadline calculator — the wedge product.
 """
 
 """
-FastAPI application for Sure Phase 1.
+FastAPI application for CaseGuard Phase 1.
 Free FRCP deadline calculator — the wedge product.
 """
 
@@ -22,7 +22,7 @@ from app.acquisition.analytics import router as analytics_router
 from app.support.chatbot import answer_question
 
 app = FastAPI(
-    title="Sure — Free Federal Court Deadline Calculator",
+    title="CaseGuard — Free Federal Court Deadline Calculator",
     description="Federal court deadline calculator. Never miss a deadline.",
     version="0.1.0",
 )
